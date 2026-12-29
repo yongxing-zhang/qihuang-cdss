@@ -1,17 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>org.example</groupId>
-    <artifactId>backend</artifactId>
-    <version>1.0-SNAPSHOT</version>
+    <!-- 继承 Spring Boot 父 POM，统一管理依赖版本和插件版本 -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.4.1</version>
+        <relativePath/>
+    </parent>
+
+    <!-- 当前后端父工程坐标 -->
+    <groupId>com.qihuang</groupId>
+    <artifactId>qihuang-backend</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <!-- 父工程只做聚合和版本管理，不生成 jar -->
+    <packaging>pom</packaging>
+
+    <name>qihuang-backend</name>
+    <description>岐黄智诊后端父工程</description>
+
+    <!-- 声明子模块，Maven 会按这里构建 -->
+    <modules>
+        <module>qihuang-common</module>
+        <module>qihuang-entities</module>
+        <module>qihuang-management</module>
+    </modules>
 
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <!-- 统一使用 Java 21 -->
+        <java.version>21</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-
 </project>

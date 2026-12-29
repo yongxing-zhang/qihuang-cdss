@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.qihuang</groupId>
+        <artifactId>qihuang-backend</artifactId>
+        <version>0.1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>qihuang-management</artifactId>
+
+    <dependencies>
+        <!-- 依赖自己的公共模块，后面会用到 common 里的 Result 等 -->
+        <dependency>
+            <groupId>com.qihuang</groupId>
+            <artifactId>qihuang-common</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- 依赖实体模块，后续业务代码要用 -->
+        <dependency>
+            <groupId>com.qihuang</groupId>
+            <artifactId>qihuang-entities</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- Spring MVC、内嵌 Tomcat、JSON 序列化 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <!-- 参数校验，后面写 @Valid 会用到 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <!-- 健康检查端点，/actuator/health -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
+        <!-- 测试依赖，后续写 JUnit 测试用 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- 让这个模块能打成可执行 Spring Boot jar -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+        </plugins>
+    </build>
+</project>

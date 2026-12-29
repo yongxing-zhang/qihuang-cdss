@@ -1,0 +1,18 @@
+server:
+  # 后端服务端口
+  port: 8080
+  servlet:
+    # 所有接口统一以 /api/v1 开头，对应接口文档的 Base URL
+    context-path: /api/v1
+
+spring:
+  application:
+    # 应用名称，日志和后面观测会用到
+    name: qihuang-management
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # 暴露健康检查和基础信息端点
+        include: health,info
