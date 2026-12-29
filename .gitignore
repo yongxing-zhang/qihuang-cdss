@@ -1,0 +1,40 @@
+# Java / Maven
+target/
+backend/**/target/
+*.class
+*.war
+*.log
+
+# Python
+.venv/
+agent/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.jbeval/
+
+# Node / Vue
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+
+# 环境变量和密钥
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# IDE 和系统文件
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 本地日志和上传文件
+logs/
+uploads/
