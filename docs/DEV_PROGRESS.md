@@ -1,0 +1,43 @@
+# 开发进度
+
+> 本文件只记录“步骤、状态、验收标准、对应 commit”，用于随时查看当前开发进度；详细说明见 `docs/04-分模块开发思路指引.md`，各里程碑结束再更新根目录 `README.md`。
+
+## 当前状态
+
+- **当前里程碑**：M1 工程骨架
+- **当前步骤**：1-2 后端 Knife4j 接口文档 + 统一异常处理（待开始）
+- **最近完成**：1-1 后端 Spring Boot 多模块骨架 + 健康检查（commit `99e7b14`）
+- **M1 状态**：进行中（1 / 7）
+
+## 总里程碑
+
+| 里程碑 | 内容 | 状态 |
+|---|---|---|
+| M1 | 工程骨架：三端骨架、最小基础设施、登录闭环 | 进行中 |
+| M2 | 认证 + 患者 + 接诊 | 待开始 |
+| M3 | 辨证链路（RAG + LangGraph + SSE） | 待开始 |
+| M4 | 方剂推荐 | 待开始 |
+| M5 | 审方 + 处方流转 | 待开始 |
+| M6 | 医案 + 知识库 + 审计 | 待开始 |
+| M7 | 评测 + 观测 + 优化 | 待开始 |
+
+## M1 步骤总览
+
+| 步骤 | 做什么 | 状态 | 完成后的验收标准 | 建议 commit 信息 |
+|---|---|---|---|---|
+| 1-1 | 后端 Spring Boot 多模块骨架 + 健康检查 | ✅ 已完成 | Maven 多模块 `BUILD SUCCESS`；`GET /api/v1/health` 返回 `code: 0`、`status: ok` | `feat(backend): initialize Spring Boot multi-module skeleton` |
+| 1-2 | 后端 Knife4j 接口文档 + 统一异常处理 + 分页基础结构 | ⬜ 待开始 | `/api/v1/doc.html` 可打开；`/api/v1/v3/api-docs` 可导入 Apifox；异常返回统一 `Result` | `feat(backend): add OpenAPI docs and global exception handling` |
+| 1-3 | Python Agent FastAPI 骨架 | ⬜ 待开始 | `agent/app/main.py` 可启动；`GET /internal/health` 返回 `status: ok`；`/docs` 与 `/openapi.json` 可访问 | `feat(agent): initialize FastAPI service skeleton` |
+| 1-4 | M1 最小基础设施（MySQL + Redis）并接入配置 | ⬜ 待开始 | MySQL、Redis 可连接；`deploy/` 有最小启动配置或明确本机启动方案 | `chore(deploy): add minimal MySQL and Redis dev environment` |
+| 1-5 | 后端最小认证闭环 | ⬜ 待开始 | `login`、`refresh`、`me`、`logout` 可调用；返回双 token；带 token 调 `me` 成功；错误 token 返回 `40100` | `feat(auth): implement minimal JWT login and refresh flow` |
+| 1-6 | 前端登录页与后端认证联调 | ⬜ 待开始 | 浏览器能用测试账号登录进入首页；刷新可恢复登录态；请求失败有统一提示 | `feat(frontend): connect login flow with backend auth` |
+| 1-7 | M1 收尾：全链路自查、更新 README、打 tag | ⬜ 待开始 | 三端可启动；健康检查与登录验证通过；README 更新为 M1 已完成；tag `v0.1` | `docs(readme): update M1 progress` + tag `v0.1` |
+
+## M1 备注
+
+- 本机当前未检测到 `docker` 命令；做到 1-4 时需决定安装 Docker Desktop 或使用本机 MySQL + Redis。
+- M1 基础设施保持最小化，只先接 MySQL、Redis；ES、RabbitMQ、Milvus、XXL-Job、Langfuse 等后续里程碑按需加入。
+
+## 进展记录
+
+- **2026-12-29**：完成 1-1，搭建 `qihuang-backend` 父工程和 `qihuang-common` / `qihuang-entities` / `qihuang-management` 三个子模块，实现 `/api/v1/health` 健康检查，Maven 构建成功并推送 GitHub（`99e7b14`）。
