@@ -2,12 +2,12 @@ server:
   # 后端服务端口
   port: 8080
   servlet:
-    # 所有接口统一以 /api/v1 开头，对应接口文档的 Base URL
+    # 所有接口统一以 /api/v1 开头
     context-path: /api/v1
 
 spring:
   application:
-    # 应用名称，日志和后面观测会用到
+    # 应用名称
     name: qihuang-management
 
 management:
@@ -16,3 +16,16 @@ management:
       exposure:
         # 暴露健康检查和基础信息端点
         include: health,info
+
+# Springdoc 接口文档配置
+springdoc:
+  api-docs:
+    # OpenAPI JSON 地址：/api/v1/v3/api-docs，给 Apifox 导入
+    path: /v3/api-docs
+  swagger-ui:
+    # Swagger UI 页面地址：/api/v1/swagger-ui.html（会自动跳到 index.html）
+    path: /swagger-ui.html
+    # 标签按字母排序
+    tags-sorter: alpha
+    # 接口按字母排序
+    operations-sorter: alpha
