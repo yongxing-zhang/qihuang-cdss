@@ -5,9 +5,9 @@
 ## 当前状态
 
 - **当前里程碑**：M1 工程骨架
-- **当前步骤**：1-4 M1 最小基础设施（MySQL + Redis）并接入配置（待开始）
-- **最近完成**：1-3 Python Agent FastAPI 骨架（commit `5c6397c`）
-- **M1 状态**：进行中（3 / 7）
+- **当前步骤**：1-5 后端最小认证闭环（待开始）
+- **最近完成**：1-4 M1 最小基础设施（MySQL + Redis）并接入后端配置（commit `70917c1`）
+- **M1 状态**：进行中（4 / 7）
 
 ## 总里程碑
 
@@ -28,14 +28,15 @@
 | 1-1 | 后端 Spring Boot 多模块骨架 + 健康检查 | ✅ 已完成 | Maven 多模块 `BUILD SUCCESS`；`GET /api/v1/health` 返回 `code: 0`、`status: ok` | `feat(backend): initialize Spring Boot multi-module skeleton` |
 | 1-2 | 后端接口文档（springdoc Swagger UI）+ 统一异常处理 + 分页基础结构 | ✅ 已完成 | `/api/v1/swagger-ui/index.html` 可打开；`/api/v1/v3/api-docs` 可导入 Apifox；异常返回统一 `Result` | `feat(backend): add OpenAPI docs and global exception handling` |
 | 1-3 | Python Agent FastAPI 骨架 | ✅ 已完成 | `agent/app/main.py` 可启动；`GET /internal/health` 返回 `status: ok`；`/docs` 与 `/openapi.json` 可访问 | `feat(agent): initialize FastAPI service skeleton` |
-| 1-4 | M1 最小基础设施（MySQL + Redis）并接入配置 | ⬜ 待开始 | MySQL、Redis 可连接；`deploy/` 有最小启动配置或明确本机启动方案 | `chore(deploy): add minimal MySQL and Redis dev environment` |
+| 1-4 | M1 最小基础设施（MySQL + Redis）并接入配置 | ✅ 已完成 | 虚拟机 Docker Compose 启动 MySQL（宿主机 3307→3306）和 Redis（6379），`/api/v1/actuator/health` 中 `db`、`redis` 均为 `UP` | `chore(deploy): add minimal MySQL and Redis dev environment` |
 | 1-5 | 后端最小认证闭环 | ⬜ 待开始 | `login`、`refresh`、`me`、`logout` 可调用；返回双 token；带 token 调 `me` 成功；错误 token 返回 `40100` | `feat(auth): implement minimal JWT login and refresh flow` |
 | 1-6 | 前端登录页与后端认证联调 | ⬜ 待开始 | 浏览器能用测试账号登录进入首页；刷新可恢复登录态；请求失败有统一提示 | `feat(frontend): connect login flow with backend auth` |
 | 1-7 | M1 收尾：全链路自查、更新 README、打 tag | ⬜ 待开始 | 三端可启动；健康检查与登录验证通过；README 更新为 M1 已完成；tag `v0.1` | `docs(readme): update M1 progress` + tag `v0.1` |
 
 ## M1 备注
 
-- 1-4 采用「虚拟机 Docker Compose 运行 MySQL 8.0 + Redis 7.2，Windows 本机 IDEA 通过虚拟机 IP（192.168.150.101）连接」；本机不安装 Redis，Docker 仅用于基础设施容器。
+- 1-4 采用虚拟机 Docker Compose（`deploy/docker-compose.yml`）运行 MySQL 8.0 + Redis 7.2，MySQL 映射宿主机 3307 避开虚拟机自带 MySQL 的 3306；Windows 本机 IDEA 通过环境变量 `DB_HOST` / `DB_PORT` / `REDIS_HOST` / `REDIS_PASSWORD` 等连接虚拟机（`192.168.150.101`）。
+- 后端配置已改为环境变量注入（`application.yml` 不保存密码），IDEA `QiHuangApplication` 运行配置中需要保留 `DB_*`、`REDIS_*` 环境变量。
 - M1 基础设施保持最小化，只先接 MySQL、Redis；ES、RabbitMQ、Milvus、XXL-Job、Langfuse 等后续里程碑按需加入。
 - 1-2 接口文档使用 springdoc 官方 Swagger UI，未使用上游 Knife4j 4.5.0（它与 Spring Boot 3.4+ 不兼容）；OpenAPI JSON 地址保持 `/api/v1/v3/api-docs`，可直接导入 Apifox。
 
@@ -44,3 +45,4 @@
 - **2026-12-29**：完成 1-1，搭建 `qihuang-backend` 父工程和 `qihuang-common` / `qihuang-entities` / `qihuang-management` 三个子模块，实现 `/api/v1/health` 健康检查，Maven 构建成功并推送 GitHub（`99e7b14`）。
 - **2026-12-30**：完成 1-2，接入 springdoc OpenAPI 文档（Swagger UI），新增 `PageBean`、`ErrorCode`、`BusinessException` 和 `GlobalExceptionHandler`，404 等异常统一返回 `Result`，已提交并推送 GitHub（`aa68c6d`）。
 - **2027-01-01**：完成 1-3，搭建 FastAPI Agent 骨架，实现 `GET /internal/health`、`/docs` 与 `/openapi.json`，配置 `pydantic-settings` 与统一日志，已提交并推送 GitHub（`5c6397c`）。
+- **2027-01-01**：完成 1-4，虚拟机 Docker Compose 启动 MySQL 8.0（3307→3306）与 Redis 7.2（6379），后端新增 JDBC、MySQL 驱动、Redis 依赖并改为环境变量注入；`/api/v1/actuator/health` 验证 `db`、`redis` 均为 `UP`（`70917c1`）。
