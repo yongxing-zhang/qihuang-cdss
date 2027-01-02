@@ -150,14 +150,12 @@ router.beforeEach(async (to) => {
     return { path: '/login', query: { redirect: to.fullPath } }
   }
 
-  // 有 token 但没有用户信息（刷新页面后）→ 拉取一次
-  if (!auth.user) {
-    try {
-      await auth.fetchMe()
-    } catch {
-      auth.logout()
-      return { path: '/login', query: { redirect: to.fullPath } }
-    }
+  // 页面刷新后用 /auth/me 校验并恢复登录态；accessToken 过期时由请求拦截器自动 refresh 重试
+  try {
+    await auth.ensureInitialized()
+  } catch {
+    auth.clearSession()
+    return { path: '/login', query: { redirect: to.fullPath } }
   }
 
   if (to.meta.roles && !to.meta.roles.includes(auth.role as Role)) {

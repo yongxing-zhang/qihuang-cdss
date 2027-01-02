@@ -69,10 +69,13 @@ export interface UserInfo {
   createdAt?: string
 }
 
-export interface LoginResult {
+export interface TokenResult {
   accessToken: string
   refreshToken: string
   expiresIn: number
+}
+
+export interface LoginResult extends TokenResult {
   user: UserInfo
 }
 

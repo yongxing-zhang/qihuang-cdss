@@ -85,7 +85,12 @@ function onResize() {
 }
 
 onMounted(async () => {
-  summary.value = await getDashboardSummary()
+  try {
+    summary.value = await getDashboardSummary()
+  } catch {
+    // 首页统计接口属于后续里程碑能力，当前未实现时保持空态
+    summary.value = null
+  }
   await nextTick()
   renderChart()
   window.addEventListener('resize', onResize)
