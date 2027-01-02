@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS sys_user (
+    id BIGINT PRIMARY KEY AUTO_INCREMENT,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password_hash VARCHAR(100) NOT NULL,
+    real_name VARCHAR(50) NOT NULL,
+    role VARCHAR(20) NOT NULL,
+    phone VARCHAR(20) DEFAULT NULL,
+    status TINYINT NOT NULL DEFAULT 1,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT IGNORE INTO sys_user (username, password_hash, real_name, role, phone, status)
+VALUES
+('doctor01', '$2a$10$xb7RzFNcTQWyiHg1Vc/iWeXsXRoDczEQR1lVT3gIpLACkyUIuB/VC', '张医生', 'DOCTOR', '13300008190', 1),
+('pharmacist01', '$2a$10$xb7RzFNcTQWyiHg1Vc/iWeXsXRoDczEQR1lVT3gIpLACkyUIuB/VC', '李药师', 'PHARMACIST', '13800002233', 1),
+('admin', '$2a$10$xb7RzFNcTQWyiHg1Vc/iWeXsXRoDczEQR1lVT3gIpLACkyUIuB/VC', '管理员', 'ADMIN', '13900000001', 1);
