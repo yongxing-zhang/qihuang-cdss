@@ -2,7 +2,7 @@
 
 > 面向基层中医馆/诊所的 **中医临床辅助决策系统（TCM CDSS）**：医生录入四诊信息后，系统以「辨证 → 选方 → 审方」智能体工作流给出**可溯源**的辅助建议；处方经「硬规则 + 大模型」双通道审方后流转至药师人工审核，全程医生终审、操作留痕、可审计。
 
-**开发状态：M1 工程骨架搭建中。** 本文档描述项目目标和当前进度；标注为“规划中”的能力尚未实现，路线图只勾选已经验证通过的内容。
+**开发状态：M1 工程骨架已完成（v0.1）。** 本文档描述项目目标和当前进度；标注为“规划中”的能力尚未实现，路线图只勾选已经验证通过的内容。
 
 **定位声明**：本项目为 AI **辅助**决策工具，不替代医生诊断；所有 AI 建议必须经医生确认与药师审核方可生效。
 
@@ -10,15 +10,15 @@
 
 ## 当前进度
 
-> 最近更新：2026-12-29
+> 最近更新：2027-01-02
 
 | 模块 | 当前状态 | 说明 |
 |---|---|---|
 | 项目文档 | 已完成 | 立项、技术方案、接口文档、开发指引、面试题库已整理到 `docs/` |
-| 前端 | 页面骨架已生成 | Vue 3 + TypeScript 工程及页面/组件骨架已建立，尚未与后端联调 |
-| Java 后端 | 初始化中 | 已建立 Maven 工程（Java 21），待接入 Spring Boot 依赖、拆分子模块并补充健康检查接口 |
-| Python Agent | 初始化中 | 已建立 `pyproject.toml` 和 `uv` 虚拟环境，待补充 FastAPI 入口与依赖 |
-| 部署编排 | 未开始 | `deploy/` 目录待补充 Docker Compose 配置 |
+| 前端 | 登录联调完成 | Vue 3 + TypeScript 工程、登录页、认证状态管理、统一请求拦截、token 自动刷新已接通；其余业务页面为骨架，待 M2+ 接入后端接口 |
+| Java 后端 | M1 已完成 | Java 21 + Spring Boot 多模块骨架、健康检查、springdoc Swagger、统一异常处理、MyBatis-Plus、Spring Security 6 + JWT + Redis 认证闭环（login / refresh / me / logout） |
+| Python Agent | 骨架已完成 | FastAPI 服务、`GET /internal/health`、`/docs` 可访问；RAG 与辨证工作流在 M3+ 接入 |
+| 部署编排 | 最小基础设施已完成 | Docker Compose 运行 MySQL 8.0（宿主机 3307）和 Redis 7.2（6379）；其余中间件后续按里程碑按需加入 |
 | 核心 AI 链路 | 未开始 | 典籍 RAG、辨证、选方、双通道审方属于 M3–M5 |
 
 ## 项目简介（目标）
@@ -71,23 +71,23 @@
                      Langfuse（可观测）· Ollama / OpenAI 兼容 API（模型）
 ```
 
-## 技术栈（规划）
+## 技术栈
 
-| 层 | 技术 |
-|---|---|
-| 前端 | Vue 3、TypeScript、Vite、Element Plus、Pinia、Vue Router、axios、@microsoft/fetch-event-source、ECharts |
-| 后端 | Java 21、Spring Boot 3.4、Spring Security、MyBatis-Plus、MySQL、Redis(Redisson)、RabbitMQ、Elasticsearch、XXL-Job、Knife4j |
-| Agent | Python 3.12、FastAPI、SQLAlchemy(async)、LangChain、LangGraph、Pydantic v2、pymilvus、BGE-M3、bge-reranker、MinerU、Langfuse |
-| 基础设施 | Docker Compose、Nginx、MinIO、Ollama（本地模型） |
+| 层 | M1 已接入 | 后续里程碑规划 |
+|---|---|---|
+| 前端 | Vue 3、TypeScript、Vite、Element Plus、Pinia、Vue Router、axios、@microsoft/fetch-event-source、ECharts | 各业务页面接入 M2+ 接口 |
+| 后端 | Java 21、Spring Boot 3.4、Spring Security 6、JWT（JJWT）、MyBatis-Plus 3.5.9、MySQL 8、Redis 7、springdoc OpenAPI、Lombok | RabbitMQ、Elasticsearch、XXL-Job、Redisson 等按里程碑接入 |
+| Agent | Python 3.12、FastAPI、uvicorn、pydantic-settings | SQLAlchemy(async)、LangChain、LangGraph、pymilvus、BGE-M3、bge-reranker、MinerU、Langfuse |
+| 基础设施 | Docker Compose（MySQL 8.0 + Redis 7.2） | Nginx、MinIO、RabbitMQ、PostgreSQL、Milvus、Ollama 等 |
 
 ## 仓库结构
 
 ```
 qihuang-cdss/
-├── frontend/          # Vue3 + TS 前端工程与页面/组件骨架（待联调）
-├── backend/           # Java Maven 工程骨架（Spring Boot 接入中）
-├── agent/             # Python Agent（FastAPI 骨架待建立）
-├── deploy/            # Docker Compose 与各服务部署配置（待补充）
+├── frontend/          # Vue3 + TS 前端（登录联调完成，业务页面骨架待 M2+ 接入）
+├── backend/           # Java 21 Maven 多模块后端（健康检查、统一异常、OpenAPI、认证闭环）
+├── agent/             # Python 3.12 FastAPI Agent（健康检查骨架，AI 工作流 M3+）
+├── deploy/            # 开发环境基础设施（M1：MySQL + Redis 的 Docker Compose 配置）
 └── docs/              # 项目文档
     ├── 01-立项文档.md
     ├── 02-技术方案与数据库设计.md
@@ -96,16 +96,59 @@ qihuang-cdss/
     └── 05-简历包装与面试题库.md
 ```
 
-## 当前运行方式
+## 当前运行方式（M1）
 
-当前处于 M1 工程骨架搭建阶段，后端和 Agent 尚未完成最小启动入口，暂时不提供完整的一键启动命令。完成 M1 后再在此补充：
+开发环境要求：Java 21、Maven 3.9+、Node 18+、Python 3.12（建议 `uv`）、Docker + Docker Compose。
 
-- 基础设施启动方式（Docker Compose）
-- Java 后端健康检查地址
-- Python Agent 健康检查地址
-- 前端开发服务器启动方式
+### 1. 启动基础设施（虚拟机 Docker Compose）
 
-开发环境要求：Java 21、Maven 3.9+、Node 18+、Python 3.12（建议使用 `uv`）、Docker + Docker Compose。
+在虚拟机进入 `deploy/`，按 `deploy/README.md` 配置 `.env` 后启动 MySQL 和 Redis：
+
+```bash
+cd /root/qihuang-cdss/deploy
+docker compose up -d
+docker compose ps
+```
+
+MySQL 映射宿主机 `3307`（避开虚拟机自带 MySQL 的 `3306`），Redis 为 `6379`；`.env` 不提交 Git。
+
+### 2. 启动 Java 后端（IDEA）
+
+在 IDEA 中打开 `backend/`，为 `QiHuangApplication` 运行配置设置环境变量：
+
+`DB_HOST`、`DB_PORT`、`DB_NAME`、`DB_USERNAME`、`DB_PASSWORD`、`REDIS_HOST`、`REDIS_PORT`、`REDIS_PASSWORD`、`JWT_SECRET`（至少 32 字节，不要写进仓库）。
+
+启动后可访问：
+
+- 健康检查：`http://localhost:8080/api/v1/health`
+- Actuator：`http://localhost:8080/api/v1/actuator/health`（`db`、`redis` 均为 `UP`）
+- Swagger UI：`http://localhost:8080/api/v1/swagger-ui/index.html`
+- OpenAPI JSON：`http://localhost:8080/api/v1/v3/api-docs`
+
+认证接口：`POST /auth/login`、`POST /auth/refresh`、`GET /auth/me`、`POST /auth/logout`。测试账号由 `deploy/mysql/init/02_sys_user.sql` 初始化（`doctor01`、`pharmacist01`、`admin`）。
+
+### 3. 启动前端（Vite）
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+访问 `http://localhost:5173`；开发服务器会把 `/api` 代理到本机 Java 后端 `8080`，可使用测试账号登录进入首页。
+
+### 4. 启动 Python Agent（PyCharm 或终端）
+
+在 PyCharm 中打开 `agent/` 并运行 `app/main.py`；或在 `agent/` 目录执行：
+
+```bash
+uv run uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+验证：
+
+- 健康检查：`http://localhost:8000/internal/health`（返回 `status: ok`）
+- 接口文档：`http://localhost:8000/docs`
 
 ## 核心设计目标
 
@@ -130,7 +173,7 @@ qihuang-cdss/
 
 - [x] 初始化 monorepo、Git 仓库与项目文档
 - [x] 生成前端页面与组件骨架（Vue3 + TypeScript）
-- [ ] **M1 工程骨架**：Java Spring Boot 多模块、Python FastAPI 服务、健康检查接口、Docker Compose 基础依赖
+- [x] **M1 工程骨架**：Java Spring Boot 多模块、Python FastAPI 服务、健康检查接口、Docker Compose 基础依赖（MySQL + Redis）、前端登录联调
 - [ ] **M2 认证 + 患者 + 接诊**：Spring Security + JWT、RBAC、患者档案、四诊录入
 - [ ] **M3 辨证链路**：典籍 RAG 入库、辨证工作流、SSE 流式输出与溯源展示
 - [ ] **M4 方剂推荐**：方剂/中药库、选方工作流、草稿处方生成

@@ -22,6 +22,8 @@ docker compose ps
 
 MySQL 首次初始化需要一些时间，等 `docker compose ps` 中两个服务都显示 `healthy` 即可。
 
+MySQL 容器会把 `deploy/mysql/init/` 挂载到 `/docker-entrypoint-initdb.d`；首次使用空数据卷启动时会自动执行 `02_sys_user.sql` 创建 `sys_user` 表并写入测试账号。如果 `qihuang_mysql_data` 数据卷已经存在，需要手动执行该 SQL 或清理数据卷后重新初始化（清理数据卷会删除已有本地测试数据，请先确认）。
+
 ## 2. 后端环境变量
 
 在 IDEA 的 `QiHuangApplication` Run Configuration 中设置：
@@ -34,6 +36,7 @@ MySQL 首次初始化需要一些时间，等 `docker compose ps` 中两个服�
 - `REDIS_HOST=192.168.150.101`
 - `REDIS_PORT=6379`
 - `REDIS_PASSWORD=<Redis 密码>`
+- `JWT_SECRET=<至少 32 字节的随机字符串>`
 
 密码不要写进 `application.yml` 或提交到 Git。
 

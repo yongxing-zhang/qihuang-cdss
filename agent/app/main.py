@@ -1,6 +1,5 @@
 from fastapi import FastAPI
 import uvicorn
-import uvicorn
 
 from app.api.routes.health import router as health_router
 from app.core.config import get_settings
